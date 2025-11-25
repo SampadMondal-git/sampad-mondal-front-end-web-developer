@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import "tailwindcss";
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Prevent anchored elements from being hidden behind header (mobile fix) */
+:root {
+    /* adjust this value to match your header height (mobile). */
+    --header-offset: 120px;
+}
+
+@media (max-width: 768px) {
+    html {
+        scroll-padding-top: var(--header-offset);
+    }
+
+    section {
+        scroll-margin-top: calc(var(--header-offset) + 8px);
+    }
+    
+    :target::before {
+        content: "";
+        display: block;
+        height: var(--header-offset);
+        margin-top: calc(-1 * var(--header-offset));
+        visibility: hidden;
+    }
+}
+
+body {
+    /* margin: 0 5em;
+    padding: 1em 2em; */
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Improve transitions */
+* {
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Section spacing */
+section {
+    position: relative;
+}
