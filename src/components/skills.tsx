@@ -58,15 +58,15 @@ function pick(skills: Skill[], names: string[]): Skill[] {
 }
 
 const usingNow = [
-  ...pick(frontendSkills, ["HTML5", "CSS3", "JavaScript", "React", "Bootstrap", "Tailwind"])
+  ...pick(frontendSkills, ["HTML5", "CSS3", "JavaScript", "React", "Bootstrap", "Tailwind", "TypeScript"])
 ];
 
 const learning = [
-  ...pick(frontendSkills, ["TypeScript", "Framer Motion"])
+  ...pick(backendSkills, ["Node.js", "Express.js"]), ...pick(databaseSkills, ["MongoDB"])
 ];
 
 const upNext = [
-  ...pick(frontendSkills, ["Next.js", "Sass"]), ...pick(backendSkills, ["Node.js", "Express.js"]), ...pick(databaseSkills, ["MongoDB", "MySQL"])
+  ...pick(frontendSkills, ["Next.js", "Sass", "Framer Motion"]), ...pick(databaseSkills, ["MySQL"])
 ];
 
 const others = [
@@ -95,9 +95,9 @@ function Skills() {
         <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-6">
           {usingNow.map((skill) => (
             <div key={skill.name} className="flex flex-col items-center group">
-              <div className="flex items-center justify-center mb-3 sm:mb-4 w-12 h-12 sm:w-12 sm:h-12 rounded-full border border-gray-500 group-hover:border-gray-300 group-hover:bg-[#f9fafb] transition-all duration-300 ease-in-out cursor-pointer">
+              <div className="w-12 sm:w-14 h-12 sm:h-14 flex items-center justify-center mb-2 sm:mb-3 rounded-full border border-gray-500 hover:border-gray-300 hover:bg-[#f9fafb] transition-all duration-300 ease-in-out cursor-pointer">
                 <a href={skill.link} target="_blank" rel="noopener noreferrer">
-                  <img src={skill.icon} alt={skill.name} className="w-7 h-7 sm:w-10 sm:h-10 transition-transform duration-300 group-hover:scale-110"/>
+                  <img src={skill.icon} alt={skill.name} className="w-7 h-7 sm:w-9 sm:h-9 transition-transform duration-300 group-hover:scale-110" />
                 </a>
               </div>
               <p className="text-xs sm:text-sm font-medium tracking-wide text-center">{skill.name}</p>
@@ -117,10 +117,10 @@ function Skills() {
             <h3 className="text-lg sm:text-xl font-light mb-2">Currently Learning</h3>
             <p className="text-xs sm:text-sm text-gray-700">Skills I'm actively developing</p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+          <div className="grid grid-cols-2 gap-4 sm:gap-6">
             {learning.map((skill) => (
               <div key={skill.name} className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-full border border-gray-500">
-                <div className="w-10 sm:w-12 h-10 sm:h-12 flex-shrink-0 flex items-center justify-center rounded-full border border-gray-500 hover:border-gray-300 hover:bg-[#f9fafb] transition-all duration-300 ease-in-out cursor-pointer">
+                <div className="w-10 sm:w-12 h-10 sm:h-12 shrink-0 flex items-center justify-center rounded-full border border-gray-500 hover:border-gray-300 hover:bg-[#f9fafb] transition-all duration-300 ease-in-out cursor-pointer">
                   <a href={skill.link} target="_blank" rel="noopener noreferrer">
                     <img src={skill.icon} alt={skill.name} className="w-5 h-5 sm:w-6 sm:h-6" />
                   </a>
@@ -140,10 +140,10 @@ function Skills() {
             <h3 className="text-lg sm:text-xl font-light mb-2">Future Focus</h3>
             <p className="text-xs sm:text-sm text-gray-700">Technologies I plan to master next</p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+          <div className="grid grid-cols-2 gap-4 sm:gap-6">
             {upNext.map((skill) => (
               <div key={skill.name} className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-full border border-gray-500">
-                <div className="w-10 sm:w-12 h-10 sm:h-12 flex-shrink-0 flex items-center justify-center rounded-full border border-gray-500 hover:border-gray-300 hover:bg-[#f9fafb] transition-all duration-300 ease-in-out cursor-pointer">
+                <div className="w-10 sm:w-12 h-10 sm:h-12 shrink-0 flex items-center justify-center rounded-full border border-gray-500 hover:border-gray-300 hover:bg-[#f9fafb] transition-all duration-300 ease-in-out cursor-pointer">
                   <a href={skill.link} target="_blank" rel="noopener noreferrer">
                     <img src={skill.icon} alt={skill.name} className="w-5 h-5 sm:w-6 sm:h-6" />
                   </a>
@@ -176,18 +176,18 @@ function Skills() {
       </div>
 
       {/* Progress Indicator */}
-      <div className="max-w-4xl mx-auto mt-16 sm:mt-20 lg:mt-24 pt-8 border-t border-gray-200">
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-6 sm:gap-4 text-center">
+      <div className="max-w-4xl mx-auto mt-12 sm:mt-20 lg:mt-24 pt-8 border-t border-gray-200">
+        <div className="flex flex-row justify-between items-center gap-6 sm:gap-4 text-center">
           <div className="flex-1">
             <div className="text-xl sm:text-2xl font-light mb-2">{usingNow.length}+</div>
             <p className="text-xs sm:text-sm text-gray-700">Core Technologies</p>
           </div>
-          <div className="w-px h-12 bg-gray-200 hidden sm:block"></div>
+          <div className="w-px h-12 bg-gray-200 sm:block"></div>
           <div className="flex-1">
             <div className="text-xl sm:text-2xl font-light mb-2">{learning.length}+</div>
             <p className="text-xs sm:text-sm text-gray-700">In Progress</p>
           </div>
-          <div className="w-px h-12 bg-gray-200 hidden sm:block"></div>
+          <div className="w-px h-12 bg-gray-200 sm:block"></div>
           <div className="flex-1">
             <div className="text-xl sm:text-2xl font-light mb-2">{upNext.length}+</div>
             <p className="text-xs sm:text-sm text-gray-700">Future Skills</p>
